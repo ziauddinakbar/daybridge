@@ -2,7 +2,7 @@
 
 **Build with Codex · One-Month Challenge**
 
-Codex (GPT-6) worked from the challenge brief in a fresh project directory. The session used planning, JavaScript and SVG generation, shell commands, Git, Node’s test runner, Playwright browser automation, screenshot inspection and workflow authoring. The app itself uses no model or API. The work was completed in one session. Workshop eligibility and submission dates require participant confirmation.
+Codex (GPT-6) worked from the challenge brief in a fresh project directory. The session used planning, JavaScript and SVG generation, shell commands, Git, Node’s test runner, Playwright browser automation, screenshot inspection and workflow authoring. The app itself uses no model or API. The work was completed in one session. The participant reported three days remaining in the challenge window at build time.
 
 ## 1. Understand
 
