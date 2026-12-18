@@ -39,3 +39,13 @@ The v1.0.0 deliverable is Daybridge.html. Rebuild with `node build.mjs`. The pac
 [GitHub Actions](.github/workflows/check.yml) runs on pushes and pull requests. It runs tests, checks JavaScript syntax, builds the standalone file and uploads it as an artifact. These commands also run locally without GitHub.
 
 For version tags starting with v, a separate job publishes the tested artifact and this evidence file to GitHub Releases. Only that job receives write permission.
+
+## 1.1 · Follow-up iteration
+
+After the first release, the participant enabled GitHub Pages and requested custom hours, saved preferences, shared links and more tests. Codex (GPT-6) extended the plan, implemented the changes and checked the results in Chromium. The earlier sections describe version 1.0.
+
+The new engine scores actual quarter hours in each shift. Prefix sums count unavailable quarters without converting repeated local clock labels back to UTC. With a Tokyo night shift of 22:00–06:00, a January 10:00 New York meeting can now fit all four example cities.
+
+Seven additional Node tests bring the total to 13. They cover overnight hours, recommendations, partial overlap, spring and autumn clock changes, saved preferences and malformed data. The [browser check](tests/browser.py) exposed a missing share button during development. After correction it passed for the source and packaged HTML over loopback, including opening the shared snapshot in a second context, preserving an existing team, keyboard input and calendar export.
+
+[Live project](https://ziauddinakbar.github.io/daybridge/) · [First Pages deployment](https://github.com/ziauddinakbar/daybridge/actions/runs/50270790357)
