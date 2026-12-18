@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Daybridge · Meeting planner</title>
+<link rel="stylesheet" href="style.css">
+<header><strong><svg width="36" height="32" viewBox="0 0 36 32" aria-hidden="true"><circle cx="18" cy="11" r="9" fill="#ff945e"/><path d="M2 27Q18 0 34 27M8 29Q18 12 28 29" stroke="#232952" stroke-width="4" fill="none"/></svg>Daybridge</strong><button id="help">ⓘ　How it works</button></header>
+<main>
+<section class="scene"><h1>Find a time together.</h1><p>Plan a meeting across time zones.</p></section>
+<section class="panel">
+<div class="controls">
+<div class="group"><button id="prev" aria-label="Previous day">‹</button><input aria-label="Meeting date" type="date" id="date" min="2000-01-01" max="2099-12-31"><button id="next" aria-label="Next day">›</button></div>
+<select id="duration" aria-label="Meeting duration"><option value="15">15 min</option><option value="30">30 min</option><option value="45">45 min</option><option value="60" selected>1 hour</option><option value="90">1 hr 30 min</option><option value="120">2 hours</option></select>
+<button id="best">✧　Find best time</button>
+<button id="add" class="primary">＋　Add city</button>
+</div>
+<div class="grid labels"><span>Location</span><div id="axis"></div><span>Local time</span></div>
+<div id="rows"></div>
+<div class="legend"><span>Working hours</span><span>Off hours</span><span>Night</span><small>Drag or tap to change time</small></div>
+<footer><div aria-live="polite"><b id="status"></b><div id="summary"></div></div><button id="copy">Copy times</button><button class="primary" id="save">↓　Calendar file</button></footer>
+</section>
+<p class="note" id="note"></p>
+</main>
+<dialog id="modal"><form method="dialog"><button aria-label="Close">×</button></form><h2 id="title"></h2><div id="content"></div></dialog>
+<script src="time.js"></script><script src="app.js"></script>
+</html>
