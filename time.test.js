@@ -25,3 +25,8 @@ test('nearest shared start and duration',()=>{
 test('UTC event has CRLF and correct end',()=>{
   assert.match(calendar(t,45),/DTSTART:20260112T140000Z\r\nDTEND:20260112T144500Z/)
 })
+test('no shared hours favors the largest group',()=>{
+  const cities=[ny,london,'Europe/Paris','Asia/Tokyo']
+  const result=best(slots('2026-01-12',ny),cities,60,t)
+  assert.equal(cities.filter(z=>working(result,z,60)).length,3)
+})

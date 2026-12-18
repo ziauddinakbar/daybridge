@@ -119,7 +119,7 @@ function openDialog(title){
 }
 $('help').onclick=()=>{
   openDialog('How it works')
-  $('content').textContent='Choose a date in the first city and a duration. Tap or drag any row, or use arrow keys for 15-minute steps. The purple outline shows the meeting up to midnight. Find best time favors the most cities within 09:00–18:00, then the fewest minutes outside and the nearest start. All days use the same hours. Copy times to share or open the calendar file to create an event. Changes last until you reload.'
+  $('content').textContent='Choose a date in the first city and a duration. Tap or drag any row, or use arrow keys for 15-minute steps. The purple outline shows the meeting up to midnight. Find best time favors the most cities within 09:00–18:00, then the smallest total shift into working hours and the nearest start. All days use the same hours. Copy times to share or open the calendar file to create an event. Changes last until you reload.'
 }
 $('add').onclick=()=>{
   openDialog('Add a city')
