@@ -62,7 +62,7 @@ const Time = (() => {
       for(const entry of cities){
         if(!Array.isArray(entry) || entry.length!==3) return
         const [zone,a,b]=entry
-        if(typeof zone!=='string' || !/^[A-Za-z0-9_+/-]{1,80}$/.test(zone) ||
+        if(typeof zone!=='string'||zone.startsWith('-')||zone.startsWith('+') || !/^[A-Za-z0-9_+/-]{1,80}$/.test(zone) ||
            zone in Object.prototype || zones.includes(zone) || a===b ||
            ![a,b].every(n=>Number.isInteger(n)&&n>=0&&n<1440&&n%15===0)) return
         local(0,zone) // Intl rejects unknown time zones.
@@ -72,7 +72,7 @@ const Time = (() => {
       if(meeting){
         if(!Number.isSafeInteger(instant) || instant%step) return
         const d=local(instant,zones[0]).day
-        if(d<'2000-01-01'||d>'2099-12-31') return
+        if(!/^20[0-9]{2}-[0-9]{2}-[0-9]{2}$/.test(d)) return
       }
       return {zones,hours,duration,instant:meeting?instant:undefined}
     }catch{ return undefined }
