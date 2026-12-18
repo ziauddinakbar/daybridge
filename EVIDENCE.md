@@ -37,3 +37,5 @@ The v1.0.0 deliverable is Daybridge.html. Rebuild with `node build.mjs`. The pac
 ## 8. Automate
 
 [GitHub Actions](.github/workflows/check.yml) runs on pushes and pull requests. It runs tests, checks JavaScript syntax, builds the standalone file and uploads it as an artifact. These commands also run locally without GitHub.
+
+For version tags starting with v, a separate job publishes the tested artifact and this evidence file to GitHub Releases. Only that job receives write permission.

@@ -16,3 +16,23 @@ jobs:
         with:
           name: Daybridge
           path: Daybridge.html
+  release:
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+    needs: test
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: Daybridge
+      - name: Publish the tested build
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" Daybridge.html EVIDENCE.md \
+            --verify-tag --title "Daybridge $GITHUB_REF_NAME" \
+            --notes 'Download Daybridge.html and open it in a recent browser. Add cities, compare working hours and export a calendar event. No installation or account required.
+
+          [Setup instructions](https://github.com/ziauddinakbar/daybridge#readme) · [Codex evidence pack](https://github.com/ziauddinakbar/daybridge/blob/main/EVIDENCE.md)'
