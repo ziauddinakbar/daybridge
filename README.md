@@ -6,7 +6,7 @@ A meeting planner for teams across time zones. See who would have to work late, 
 
 ## Run
 
-Download **Daybridge.html** from the v1.0.0 release and open it in a recent browser. You can also open **index.html** from the extracted source folder. Keep the source files together.
+Download [Daybridge.html](https://github.com/ziauddinakbar/daybridge/releases/download/v1.0.0/Daybridge.html) from the v1.0.0 release and open it in a recent browser. You can also open **index.html** from the extracted source folder. Keep the source files together.
 
 If your browser blocks local files, run `python3 -m http.server 4173 --bind 127.0.0.1` in the project directory and visit http://127.0.0.1:4173.
 
