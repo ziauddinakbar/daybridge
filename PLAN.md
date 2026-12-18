@@ -10,3 +10,9 @@ A useful first version should show the same instant in several cities, surface w
 4. Exercise the whole flow offline, document tradeoffs and automate regression checks.
 
 Out of scope for this release are attendee data, calendar access and automatic invitations.
+
+## 1.1 · Different shifts
+
+A shared 09:00–18:00 assumption excludes night shifts. Let each city set a daily window in quarter hours, including overnight. Rank by cities fully covered, then total unavailable minutes, then proximity to the selected start. Preserve elapsed time across daylight saving transitions.
+
+Save the team on explicit request. Keep the meeting date out of saved defaults. Share a snapshot through the URL fragment, validate it before rendering and never overwrite a recipient’s preferences automatically. Check the snapshot in a separate browser context.
